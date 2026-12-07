@@ -1,19 +1,19 @@
-pr: &pr {type: select, proxies: [Manual, United States, Singapore, Japan, Taiwan, Others, DIRECT]}
+pr: &pr {type: select, proxies: [Manual, United States, Taiwan, Japan, Singapore, Roam, All, Auto, DIRECTS]}
 p: &p {type: http, interval: 3600, health-check: {enable: true, url: "https://www.gstatic.com/generate_204", interval: 300}}
 
 proxy-providers:
-  Airport1:
-    url: "url"
+  Subscribe:
+    url: ""
     type: http
     interval: 0
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-    proxy: DIRECT
+    proxy: DIRECTS
 
 proxies:
-  - {name: DIRECT, type: direct}
+  - {name: DIRECTS, type: direct}
 
 mixed-port: 7890
 allow-lan: true
@@ -93,7 +93,7 @@ dns:
     - https://120.53.53.53/dns-query
 
 proxy-groups:
-- {name: Manual, type: select, proxies: [Auto, DIRECT, United States, United States Auto, Taiwan, Taiwan Auto, Japan, Japan Auto, Singapore, Singapore Auto, Others, All], icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Proxy.png"}
+- {name: Manual, type: select, proxies: [United States, Taiwan, Japan, Singapore, Roam, DIRECTS, All], icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Proxy.png"}
 - {name: Google, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Google_Search.png"}
 - {name: Apple, <<: *pr, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Apple.png}
 - {name: Telegram, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Telegram.png"}
@@ -102,22 +102,18 @@ proxy-groups:
 - {name: YouTube, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/YouTube.png"}
 - {name: NETFLIX, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Netflix.png"}
 - {name: Spotify, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Spotify.png"}
-- {name: China, type: select, proxies: [DIRECT, Manual, United States, United StatesAuto, Taiwan, Taiwan Auto, Japan, Japan Auto, Singapore, Singapore Auto, Others, All, Auto], icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/China_Map.png"}
+- {name: China, type: select, proxies: [DIRECTS, Manual, United States, Taiwan, Japan, Singapore, Roam, All, Auto], icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/China_Map.png"}
 - {name: Others, <<: *pr, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Final.png"}
-- {name: Taiwan, type: select, include-all: true, filter: "(?i)(?!DIRECT)(台|tw|taiwan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/TW.png"}
-- {name: Japan, type: select, include-all: true, filter: "(?i)(?!DIRECT)(日|jp|japan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/JP.png"}
-- {name: United States, type: select, include-all: true, filter: "(?i)(?!DIRECT)(美|us|unitedstates|united states)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/US.png"}
-- {name: Singapore, type: select, include-all: true, filter: "(?i)(?!DIRECT)(新|sg|singapore)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/SG.png"}
-- {name: Others, type: select, include-all: true, filter: "(?i)^(?!.*(?:🇯🇵|🇺🇸|🇸🇬|台|tw|taiwan|日|jp|japan|新|sg|singapore|美|us|unitedstates|DIRECT)).*", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Available.png"}
+- {name: Taiwan, type: select, include-all: true, filter: "(?i)(?!DIRECTS)(台|tw|taiwan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/TW.png"}
+- {name: Japan, type: select, include-all: true, filter: "(?i)(?!DIRECTS)(日|jp|japan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/JP.png"}
+- {name: United States, type: select, include-all: true, filter: "(?i)(?!DIRECTS)(美|us|unitedstates|united states)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/US.png"}
+- {name: Singapore, type: select, include-all: true, filter: "(?i)(?!DIRECTS)(新|sg|singapore)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/SG.png"}
+- {name: Roam, type: select, include-all: true, filter: "(?i)^(?!.*(?:🇯🇵|🇺🇸|🇸🇬|台|tw|taiwan|日|jp|japan|新|sg|singapore|美|us|unitedstates|DIRECTS)).*", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Available.png"}
 - {name: Auto, type: url-test, include-all: true, tolerance: 10, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Auto.png"}
 - {name: All, type: select, include-all: true, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Global.png"}
-- {name: Taiwan Auto,type: url-test, include-all: true, filter: "(?i)(?!DIRECT)(台|tw|taiwan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/TW.png"}
-- {name: Japan Auto,type: url-test, include-all: true, filter: "(?i)(?!DIRECT)(日|jp|japan)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/JP.png"}
-- {name: United States Auto,type: url-test, include-all: true, filter: "(?i)(?!DIRECT)(美|us|unitedstates|united states)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/US.png"}
-- {name: SingaporeAuto,type: url-test, include-all: true, filter: "(?i)(新|sg|singapore)", icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/SG.png"}
 
 rules:
-- GEOIP,lan,DIRECT,no-resolve
+- GEOIP,lan,DIRECTS,no-resolve
 - RULE-SET,ehentai_domain,ehentai
 - RULE-SET,github_domain,Others
 - RULE-SET,twitter_domain,Twitter
@@ -147,9 +143,6 @@ rule-providers:
   cn_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list"
-  biliintl_domain:
-    <<: *domain
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/biliintl.list"
   ehentai_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ehentai.list"
@@ -171,12 +164,6 @@ rule-providers:
   netflix_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list"
-  bilibili_domain:
-    <<: *domain
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list"
-  bahamut_domain:
-    <<: *domain
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list"
   spotify_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list"
@@ -186,7 +173,6 @@ rule-providers:
   geolocation-!cn:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list"
-
   cn_ip:
     <<: *ip
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
